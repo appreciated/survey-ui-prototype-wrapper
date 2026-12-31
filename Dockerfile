@@ -1,12 +1,12 @@
 # Verwenden Sie das offizielle Node.js-Image als Basis
-FROM node:14
+FROM node:24
 
 # Setzen Sie das Arbeitsverzeichnis im Container
 WORKDIR /usr/src/app
 
 # Kopieren Sie die package.json und installieren Sie die Abhängigkeiten
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 # Kopieren Sie den restlichen Quellcode
 COPY . .

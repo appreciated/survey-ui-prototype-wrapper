@@ -1,10 +1,19 @@
 import React, {useEffect, useState} from 'react';
-import {useShepherdTour} from "react-shepherd";
+import Shepherd from "shepherd.js";
 import "shepherd.js/dist/css/shepherd.css";
 const tourOptions = {
     useModalOverlay: true,
     exitOnEsc: true
 };
+
+// shepherd.js binds button actions to the tour
+function cancelTour() {
+    this.cancel();
+}
+
+function nextStep() {
+    this.next();
+}
 
 const steps = [
     {
@@ -21,12 +30,12 @@ const steps = [
             {
                 classes: 'shepherd-button-secondary',
                 text: 'Cancel',
-                type: 'cancel'
+                action: cancelTour
             },
             {
                 classes: 'shepherd-button-primary',
                 text: 'Continue',
-                type: 'next'
+                action: nextStep
             }
         ],
         title: 'Welcome to the prototype evaluation!',
@@ -42,12 +51,12 @@ const steps = [
             {
                 classes: 'shepherd-button-secondary',
                 text: 'Cancel',
-                type: 'cancel'
+                action: cancelTour
             },
             {
                 classes: 'shepherd-button-primary',
                 text: 'Continue',
-                type: 'next'
+                action: nextStep
             }
         ],
         title: 'Here the prototype is being shown',
@@ -63,21 +72,27 @@ const steps = [
             {
                 classes: 'shepherd-button-secondary',
                 text: 'Cancel',
-                type: 'cancel'
+                action: cancelTour
             },
             {
                 classes: 'shepherd-button-primary',
                 text: 'Start',
-                type: 'next'
+                action: nextStep
             }
         ],
         title: 'Take your time to evaluate the prototype',
         text: ['When you are finished or you run into trouble press here'],
     }
 ];
+const createTour = () => {
+    const tour = new Shepherd.Tour(tourOptions);
+    tour.addSteps(steps);
+    return tour;
+};
+
 const App = () => {
 
-    const tour = useShepherdTour({ tourOptions, steps: steps });
+    const [tour] = useState(createTour);
 
     const [title, setTitle] = useState('');
     const [instructions, setInstructions] = useState('');
@@ -86,7 +101,7 @@ const App = () => {
 
     useEffect(() => {
         tour.start();
-    }, []);
+    }, [tour]);
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
